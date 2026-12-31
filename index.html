@@ -217,6 +217,7 @@
   .hw{font-family:'Caveat','Segoe Script',cursive;color:#6b3329}
   .g-top{position:relative;z-index:2;text-align:center;font-size:clamp(27px,6.4vw,44px);line-height:1.15;max-width:90vw;margin-bottom:clamp(26px,6vh,54px);
     opacity:0;transform:translateY(10px);animation:gin 1.6s .3s ease forwards}
+  .g-name{font-size:1.25em;font-weight:600;color:#7a2a2c;display:inline-block;margin-bottom:4px}
   .g-bot{position:relative;z-index:2;text-align:center;font-size:clamp(23px,5.2vw,32px);margin-top:clamp(30px,7vh,60px);opacity:0;animation:gin 1.6s 1s ease forwards}
   .g-hint{position:relative;z-index:2;margin-top:14px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(107,51,41,.55);opacity:0;animation:gin 1.4s 1.8s ease forwards,pulse 2.4s 3s ease-in-out infinite}
   @keyframes gin{to{opacity:1;transform:none}}
@@ -499,12 +500,12 @@
 <body class="locked">
 <div id="gate" aria-label="a letter for you">
   <div class="paper"></div><canvas id="dust"></canvas><div class="vig"></div>
-  <div class="g-top hw">To my favourite person in the entire world.</div>
+  <div class="g-top hw"><span class="g-name">To my dearest Ritul,</span><br>to my favourite person in the entire world.</div>
   <div id="stage" role="button" tabindex="0" aria-label="open the envelope">
     <div class="eshadow"></div>
     <div class="eback"></div>
     <div class="eletter" id="letter"><div class="lt">
-      <div class="dear hw">my baby,</div>
+      <div class="dear hw">my dearest Ritul,</div>
       <div class="words hw" id="words">Of all the places I could have been, my favourite place was next to you.</div>
       <div class="sig hw" id="sig">&mdash; yours only, always &#10084;</div>
       <div class="ask" id="ask"><small>a soft instrumental for this moment, if u allow? &#9834;</small>
