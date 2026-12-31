@@ -561,15 +561,6 @@
       <div class="lv-box" id="boxTrip"><h3>Our trip</h3><div class="since">since 11 oct 2026</div><div class="lv-units" data-since="trip"></div>
         <div class="lv-cap">since our Vietnam adventure began.</div></div>
     </div>
-    <div class="lv-calc">
-      <h3>Love calculator</h3><div class="note">pick any date and see how long we were together till then, loml</div>
-      <div class="lv-row"><input type="date" id="calcDate" min="2000-01-01"></div>
-      <div class="lv-chips">
-        <button data-d="2025-08-17">day 1</button><button data-d="2025-12-25">first Christmas</button><button data-d="2026-02-14">Valentine's</button>
-        <button data-d="2026-10-11">Vietnam day</button><button data-d="2027-08-17">2 years</button><button data-d="today">today</button>
-      </div>
-      <div class="lv-res" id="calcRes"></div>
-    </div>
     <div class="lv-end">I love you, baby. every second.</div>
   </section>
 
@@ -829,30 +820,10 @@
         const s=box.dataset.since==='story'?LOVE_START:TRIP_START; const v=s>now?diff(now,now):diff(s,now);
         const keys=['years','months','days','hours','minutes','seconds'].filter(k=>k!=='years'||v.years>0);
         if(box._k!==keys.join()){box._k=keys.join();box.innerHTML=keys.map(u=>`<div class="lv-u"><b data-u="${u}"></b><span>${LBL[u]}</span></div>`).join('')}
-        box.querySelectorAll('.lv-u').forEach(u=>{const b=u.querySelector('b'),k=b.dataset.u;setRoll(b,fmtK(v[k]));if(v[k]===1&&/s$/.test(LBL[k]))u.querySelector('span').textContent=LBL[k].slice(0,-1)});
+        box.querySelectorAll('.lv-u').forEach(u=>{const b=u.querySelector('b'),k=b.dataset.u;setRoll(b,fmtK(v[k]));if(v[k]===1&&/s$/.test(LBL[k]))u.lastElementChild.textContent=LBL[k].slice(0,-1)});
       });
     }
     tick(); setInterval(tick,1000);
-
-    // calculator
-    const inp=document.getElementById('calcDate'), res=document.getElementById('calcRes');
-    const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    function ymd(a,b){ // whole years, months, days from a to b (a<=b)
-      let y=b.getFullYear()-a.getFullYear(), m=b.getMonth()-a.getMonth(), d=b.getDate()-a.getDate();
-      if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()} if(m<0){y--;m+=12} return [y,m,d];
-    }
-    const pl=(n,w)=>n+' '+w+(n===1?'':'s');
-    function calc(){
-      if(!inp.value){res.innerHTML='';return}
-      const [Y,M,D]=inp.value.split('-').map(Number); const t=new Date(Y,M-1,D);
-      const days=Math.round((t-LOVE_START)/86400000);
-      if(days<0){res.innerHTML=`that is ${pl(-days,'day')} before we started, baby. <em>I was waiting for u</em> &#10084;<small>our story begins on 17 Aug 2025</small>`;return}
-      if(days===0){res.innerHTML='<em>Day 1.</em> the day everything began &#10084;';return}
-      const [y,m,d]=ymd(LOVE_START,t), parts=[]; if(y)parts.push(pl(y,'year')); if(m)parts.push(pl(m,'month')); if(d||!parts.length)parts.push(pl(d,'day'));
-      res.innerHTML=`<em>${parts.join(', ')}</em> together, baby`;
-    }
-    inp.value=iso(new Date()); inp.addEventListener('input',calc); calc();
-    document.querySelectorAll('.lv-chips button').forEach(b=>b.onclick=()=>{inp.value=b.dataset.d==='today'?iso(new Date()):b.dataset.d;calc()});
 
     // floating hearts
     const cv=document.getElementById('lovefx'), cx=cv.getContext('2d'), sec=document.getElementById('love'); let W,H,hs=[],vis=false;
