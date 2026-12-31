@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vietnam Diaries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#12091f; --bg2:#0c1730; --bg3:#2a0f2e;
+    --glass:rgba(255,255,255,.075);
+    --glass-strong:rgba(255,255,255,.12);
+    --stroke:rgba(255,255,255,.18);
+    --text:#f6efff; --muted:rgba(246,239,255,.72);
+    --pink:#ff7aa8; --gold:#ffd27a; --violet:#a98bff; --teal:#6fe3d3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:var(--text);
+    background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+    min-height:100vh; overflow-x:hidden; line-height:1.7;
+  }
+  /* floating colour orbs behind the glass */
+  .orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none;animation:float 22s ease-in-out infinite}
+  .o1{width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:radial-gradient(circle,#ff6b9a,transparent 65%)}
+  .o2{width:42vmax;height:42vmax;right:-14vmax;top:18vh;background:radial-gradient(circle,#6c7bff,transparent 65%);animation-delay:-7s}
+  .o3{width:38vmax;height:38vmax;left:10vw;bottom:-16vmax;background:radial-gradient(circle,#ffb86b,transparent 65%);animation-delay:-13s}
+  .o4{width:30vmax;height:30vmax;right:8vw;bottom:6vh;background:radial-gradient(circle,#44d9c5,transparent 65%);opacity:.35;animation-delay:-4s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vmax,3vmax) scale(1.08)}}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  nav{
+    position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;
+    display:flex;gap:6px;padding:8px 10px;border-radius:999px;
+    background:var(--glass);border:1px solid var(--stroke);
+    backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+    box-shadow:0 10px 40px rgba(0,0,0,.35);max-width:94vw;overflow-x:auto;scrollbar-width:none
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav a{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:500;padding:7px 13px;border-radius:999px;white-space:nowrap;transition:.25s}
+  nav a:hover,nav a.on{background:var(--glass-strong);color:#fff}
+
+  main{position:relative;z-index:5;max-width:880px;margin:0 auto;padding:0 20px 120px}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:80px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+    padding:8px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(14px);margin-bottom:28px}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(46px,10vw,104px);line-height:1.02;letter-spacing:-.01em;
+    background:linear-gradient(120deg,#fff 10%,#ffd9e6 40%,#ffd27a 75%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin-top:22px;font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:560px}
+  .sub b{color:#fff;font-weight:600}
+  .hero-card{margin-top:42px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .chip{padding:12px 20px;border-radius:18px;background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(18px);font-size:14px;color:var(--muted)}
+  .chip strong{display:block;color:#fff;font-size:15px}
+  .scroll{margin-top:56px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(8px)}}
+
+  section{padding-top:70px}
+  .card{
+    position:relative;border-radius:28px;padding:34px 34px 32px;
+    background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
+    border:1px solid var(--stroke);
+    backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
+    box-shadow:0 24px 70px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.28);
+    opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease;overflow:hidden
+  }
+  .card.show{opacity:1;transform:none}
+  .card::before{content:"";position:absolute;top:-60%;left:-30%;width:60%;height:220%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:rotate(14deg);pointer-events:none;transition:left 1.2s ease}
+  .card:hover::before{left:110%}
+  .num{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--gold);letter-spacing:.14em;margin-bottom:6px}
+  h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(28px,5vw,40px);line-height:1.15;margin-bottom:16px}
+  h2 em{font-style:italic;color:var(--pink)}
+  p{font-size:17px;color:var(--muted);margin-bottom:14px}
+  p:last-child{margin-bottom:0}
+  p b{color:#fff;font-weight:600}
+  .quote{margin-top:18px;padding:16px 20px;border-left:3px solid var(--pink);border-radius:0 16px 16px 0;background:rgba(255,122,168,.09);
+    font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:#fff}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .pill{font-size:12px;padding:5px 12px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--stroke);color:#fff}
+
+  .route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+  .route span{padding:8px 16px;border-radius:14px;background:var(--glass-strong);border:1px solid var(--stroke);font-weight:500;font-size:14px;color:#fff}
+  .route i{color:var(--gold);font-style:normal}
+
+  .sorry{background:linear-gradient(145deg,rgba(169,139,255,.2),rgba(255,255,255,.05))}
+  .big{background:linear-gradient(145deg,rgba(255,210,122,.20),rgba(255,122,168,.12) 60%,rgba(255,255,255,.05))}
+
+
+  /* photos */
+  .gallery{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .gallery.two{grid-template-columns:repeat(2,1fr)}
+  .gallery.three{grid-template-columns:repeat(3,1fr)}
+  .ph{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--stroke);aspect-ratio:3/4;
+    box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);background:var(--glass)}
+  .ph.wide{aspect-ratio:4/3}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+  .ph:hover img{transform:scale(1.06)}
+  .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(8,4,20,.55));pointer-events:none}
+  .ph span{position:absolute;left:12px;bottom:9px;z-index:2;font-size:12px;letter-spacing:.06em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .polas{display:flex;justify-content:center;gap:0;margin-top:40px}
+  .pola{width:clamp(110px,24vw,180px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 20px 50px rgba(0,0,0,.45);margin:0 -10px;transition:transform .5s ease}
+  .pola img{width:100%;height:100%;object-fit:cover;display:block}
+  .pola:nth-child(1){transform:rotate(-8deg) translateY(10px)}
+  .pola:nth-child(2){transform:translateY(-8px);z-index:2}
+  .pola:nth-child(3){transform:rotate(8deg) translateY(10px)}
+  .pola:hover{transform:rotate(0) scale(1.07);z-index:3}
+  @media(max-width:560px){.gallery.three{grid-template-columns:repeat(2,1fr)}}
+  .finale{text-align:center;padding:48px 30px}
+  .finale h2{font-size:clamp(34px,6vw,56px)}
+  .finale .sig{margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--gold)}
+  .heart{display:inline-block;color:var(--pink);animation:beat 1.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+
+  footer{position:relative;z-index:5;text-align:center;color:var(--muted);font-size:13px;padding:0 0 50px}
+
+  @media(max-width:560px){.card{padding:26px 22px}p{font-size:16px}nav{top:10px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+  /* scenes: text overlaid on photos */
+  main{max-width:none;padding:0 0 100px}
+  .hero{padding-left:20px;padding-right:20px}
+  .scene{position:relative;width:min(100% - 24px,1040px);height:min(92vh,780px);min-height:560px;margin:34px auto 0;border-radius:32px;overflow:hidden;
+    border:1px solid var(--stroke);box-shadow:0 30px 80px rgba(0,0,0,.5);isolation:isolate;padding:0}
+  .slides,.slide{position:absolute;inset:0}
+  .slide{opacity:0;transition:opacity 1.4s ease}
+  .slide.on{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.04);transition:transform 7s ease-out}
+  .slide.on img{transform:scale(1.14)}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,4,20,.30) 0%,transparent 28%,rgba(8,4,20,.35) 55%,rgba(8,4,20,.82) 100%);pointer-events:none;z-index:1}
+  .cap{position:absolute;top:18px;left:20px;z-index:3;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:6px 13px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid var(--stroke);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .dots{position:absolute;top:26px;right:22px;z-index:3;display:flex;gap:5px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:.4s}
+  .dots i.on{background:#fff;width:18px;border-radius:4px}
+  .tog{position:absolute;top:60px;right:18px;z-index:4;border:1px solid var(--stroke);background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;font-size:15px}
+  .scene .panel{position:absolute;z-index:2;left:20px;right:20px;bottom:20px;max-width:560px;padding:26px 28px 24px;border-radius:26px;
+    background:linear-gradient(145deg,rgba(18,9,31,.58),rgba(18,9,31,.40));border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+    transition:opacity .5s ease,transform .5s ease,visibility .5s}
+  .scene:nth-of-type(even) .panel{left:auto}
+  .scene.hide .panel{opacity:0;transform:translateY(20px);visibility:hidden}
+  .scene .panel p{font-size:15.5px;line-height:1.62;color:rgba(255,255,255,.88)}
+  .scene .panel h2{font-size:clamp(24px,4vw,34px);margin-bottom:10px}
+  .scene .quote{font-size:16px;padding:10px 14px;margin-top:12px}
+  .scene .route{margin:2px 0 12px}.scene .route span{padding:5px 11px;font-size:12.5px}
+  @media(max-width:700px){.scene{height:auto;min-height:100svh;border-radius:26px}.scene .panel{left:12px;right:12px;bottom:12px;max-width:none;padding:20px 20px 18px}
+    .scene .panel p{font-size:14.5px}}
+
+  .slide img{position:absolute;inset:0;display:block;object-fit:contain;object-position:right center;transform:none;transition:none}
+  .slide.on img{transform:none}
+  .slide img.bgb{object-fit:cover;object-position:center;filter:blur(30px) brightness(.55) saturate(1.2);transform:scale(1.25)!important}
+  .scene:nth-of-type(even) .slide img.m{object-position:left center}
+  .slide img.m{transition:transform 7s ease-out;transform:scale(1)}
+  .slide.on img.m{transform:scale(1.05)}
+  .shade{background:linear-gradient(180deg,rgba(8,4,20,.25) 0%,transparent 30%,rgba(8,4,20,.25) 60%,rgba(8,4,20,.6) 100%)}
+  .scene .panel{max-width:470px}
+  @media(max-width:700px){.slide img.m{object-fit:cover;object-position:center 25%!important}.shade{background:linear-gradient(180deg,rgba(8,4,20,.2) 0%,transparent 30%,rgba(8,4,20,.4) 55%,rgba(8,4,20,.9) 100%)}}
+  /* ===== editorial split layout: photo + overlapping glass card on a tinted block ===== */
+  .scene{--tint:255,122,168;height:min(84vh,660px);min-height:520px;width:min(100% - 28px,1060px);margin:56px auto 0;
+    background:none;border:0;box-shadow:none;overflow:visible;border-radius:0}
+  .scene:nth-of-type(4n+2){--tint:169,139,255}
+  .scene:nth-of-type(4n+3){--tint:255,210,122}
+  .scene:nth-of-type(4n+4){--tint:111,227,211}
+  .scene::before{content:"";position:absolute;inset:0;border-radius:34px;z-index:-2;
+    background:linear-gradient(135deg,rgba(var(--tint),.30),rgba(var(--tint),.10));border:1px solid rgba(255,255,255,.14);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .scene::after{content:"";position:absolute;top:0;bottom:0;left:34%;width:22%;z-index:-1;background:rgba(var(--tint),.22)}
+  .scene:nth-of-type(even)::after{left:auto;right:34%}
+  .slides{inset:auto;top:36px;bottom:36px;left:36px;width:56%;border-radius:22px;overflow:hidden;
+    box-shadow:0 26px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25)}
+  .scene:nth-of-type(even) .slides{left:auto;right:36px}
+  .slide img.bgb{display:none}
+  .slide img.m,.scene:nth-of-type(even) .slide img.m{object-fit:cover;object-position:center 40%}
+  .shade{display:none}
+  .cap{top:54px;left:54px}
+  .scene:nth-of-type(even) .cap{left:calc(44% - 18px)}
+  .dots{top:62px;right:auto;left:calc(56% - 60px)}
+  .scene:nth-of-type(even) .dots{left:auto;right:54px}
+  .tog{display:none}
+  .scene .panel{left:auto;right:36px;bottom:auto;top:50%;transform:translateY(-50%);width:min(46%,470px);max-width:none;padding:30px 30px 26px;border-radius:20px;
+    background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);
+    backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+  .scene:nth-of-type(even) .panel{right:auto;left:36px}
+  .scene .card.show.panel{transform:translateY(-50%)}
+  .scene .panel{opacity:0}
+  .scene .card.show.panel{opacity:1}
+  .scene .panel h2{font-size:clamp(24px,3.2vw,34px)}
+  @media(max-width:760px){
+    .scene{height:auto;min-height:0;margin-top:44px;padding:14px 14px 18px}
+    .scene::after{display:none}
+    .slides,.scene:nth-of-type(even) .slides{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:min(112vw,520px);display:block}
+    .cap,.scene:nth-of-type(even) .cap{top:28px;left:28px}
+    .dots,.scene:nth-of-type(even) .dots{top:36px;right:28px;left:auto}
+    .scene .panel,.scene:nth-of-type(even) .panel{position:relative;top:auto;left:auto;right:auto;transform:none;width:auto;margin:-70px 10px 0;padding:22px 20px 20px}
+    .scene .card.show.panel{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+<div class="grain"></div>
+
+<nav id="nav">
+  <a href="#top">Start</a><a href="#blr">Bangalore</a><a href="#sapa">Sapa</a><a href="#fansi">Fansipan</a>
+  <a href="#belle">Belle Maison</a><a href="#ninh">Ninh Binh</a><a href="#scooty">Scooty</a><a href="#sorry">Sorry</a>
+  <a href="#danang">Da Nang</a><a href="#bana">Bana Hills</a><a href="#end">Us</a>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <span class="tag">trip started 11th oct</span>
+    <h1>Vietnam<br>Diaries</h1>
+    <p class="sub">for u <b>baby</b>. my <b>loml</b>. i wrote everything how i remember, so sorry if english is not perfect, but every word is from heart only. <b>i love you</b>.</p>
+    <div class="hero-card">
+      <div class="chip"><strong>Bangalore</strong>where it started</div>
+      <div class="chip"><strong>Kolkata &rarr; Hanoi</strong>first flights</div>
+      <div class="chip"><strong>Sapa &middot; Ninh Binh &middot; Da Nang</strong>the best part</div>
+      <div class="chip"><strong>You</strong>always the best part</div>
+    </div>
+    <div class="polas"><div class="pola"><img src="img/q095.jpg" alt=""></div><div class="pola"><img src="img/q060.jpg" alt=""></div><div class="pola"><img src="img/q133.jpg" alt=""></div></div>
+    <div class="scroll">scroll down baby &darr;</div>
+  </header>
+
+  <section id="blr" class="scene"><div class="slides" data-caps=""><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q101.jpg" alt=""><img class="m" src="img/q101.jpg" alt="Ninh Binh"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q004.jpg" alt=""><img class="m" loading="lazy" src="img/q004.jpg" alt="Sapa nights"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel ">
+      <div class="num">01 &middot; 11th Oct</div>
+      <h2>Bangalore, <em>where we started</em></h2>
+      <p>So the trip started on <b>11th oct from Bangalore</b>. Before going u stayed with me baby, and we had so much fun only. Just being together, laughing for no reason, packing bags, all this small small things. For me the trip already started that moment, because u were there.</p>
+      <p>Then we took flight to <b>Kolkata</b>, and from there to <b>Hanoi</b>. Long travel but i was not tired even little bit, because u were next to me. <b>loml</b>, anywhere with u is home only.</p>
+      <div class="route"><span>Bangalore</span><i>&rarr;</i><span>Kolkata</span><i>&rarr;</i><span>Hanoi</span></div>
+    </div></section>
+
+  <section id="sapa" class="scene"><div class="slides" data-caps="Sapa swing|above the clouds|baby|swing again|together in Sapa|sky kiss"><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q016.jpg" alt=""><img class="m" src="img/q016.jpg" alt="Sapa swing"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q019.jpg" alt=""><img class="m" loading="lazy" src="img/q019.jpg" alt="above the clouds"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q020.jpg" alt=""><img class="m" loading="lazy" src="img/q020.jpg" alt="baby"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q084.jpg" alt=""><img class="m" loading="lazy" src="img/q084.jpg" alt="swing again"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t05.jpg" alt=""><img class="m" loading="lazy" src="img/t05.jpg" alt="together in Sapa"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t07.jpg" alt=""><img class="m" loading="lazy" src="img/t07.jpg" alt="sky kiss"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel ">
+      <div class="num">02 &middot; Overnight bus</div>
+      <h2>Hanoi to <em>Sapa</em></h2>
+      <p>From Hanoi we went to <b>Sapa in overnight bus</b>. Little bit tiring yes, but who cares baby, we were together na. Whole night in the bus, me just looking at u and feeling so lucky.</p>
+      <p>Then we visited the mountains. So beautiful, the clouds, the green, the cold air. We clicked <b>awesome pictures</b>, so many, i keep opening gallery again and again. In every photo u are looking so pretty, i swear. <b>i love you</b> so much.</p>
+    </div></section>
+
+  <section id="fansi" class="scene"><div class="slides" data-caps="cable car to Fansipan|clouds below us|looking at the mountains|above the clouds, together|cold but happy|u and me, Fansipan"><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q059.jpg" alt=""><img class="m" src="img/q059.jpg" alt="cable car to Fansipan"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q060.jpg" alt=""><img class="m" loading="lazy" src="img/q060.jpg" alt="clouds below us"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q057.jpg" alt=""><img class="m" loading="lazy" src="img/q057.jpg" alt="looking at the mountains"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t00.jpg" alt=""><img class="m" loading="lazy" src="img/t00.jpg" alt="above the clouds, together"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t03.jpg" alt=""><img class="m" loading="lazy" src="img/t03.jpg" alt="cold but happy"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t06.jpg" alt=""><img class="m" loading="lazy" src="img/t06.jpg" alt="u and me, Fansipan"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel big">
+      <div class="num">03 &middot; Top of the world</div>
+      <h2>Fansipan, <em>holding ur hand</em></h2>
+      <p>Then we went to <b>Fansipan</b>. It was soo fun baby, sitting beside u, <b>holding ur hand on top of the world</b>. I can't explain that feeling, my heart was so full.</p>
+      <p>U stayed down but i went up, and honestly i <b>missed every second</b> up there without u. The view was crazy but i was only thinking, "she should be here with me". Next time we go up together, promise. <b>U complete me</b>, even the top of mountain is not complete without u.</p>
+      <div class="quote">"top of the world, but still missing my world."</div>
+    </div></section>
+
+  <section id="belle" class="scene"><div class="slides" data-caps="Belle Maison"><div class="slide on"><img class="bgb" aria-hidden="true" src="img/t09.jpg" alt=""><img class="m" src="img/t09.jpg" alt="Belle Maison"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel ">
+      <div class="num">04 &middot; Belle Maison</div>
+      <h2>The massage, <em>unforgettable</em></h2>
+      <p>The massage we took in <b>Belle Maison</b>, its an unforgettable memory baby. That time spent with u in the sauna and bath tub, omg. I can just imagine that all day, no joke.</p>
+      <p>So calm, so peaceful, only me and u and nothing else in the world. All the tiredness gone, just love only. <b>Love of my life</b>, i want many many moments like that with u.</p>
+    </div></section>
+
+  <section id="ninh" class="scene"><div class="slides" data-caps="the boat ride|my hat girl|lake and mountains|Ninh Binh"><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q095.jpg" alt=""><img class="m" src="img/q095.jpg" alt="the boat ride"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q099.jpg" alt=""><img class="m" loading="lazy" src="img/q099.jpg" alt="my hat girl"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q100.jpg" alt=""><img class="m" loading="lazy" src="img/q100.jpg" alt="lake and mountains"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q093.jpg" alt=""><img class="m" loading="lazy" src="img/q093.jpg" alt="Ninh Binh"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel ">
+      <div class="num">05 &middot; Ninh Binh</div>
+      <h2>Boat ride in the <em>middle of lake</em></h2>
+      <p>Then we went to <b>Ninh Binh</b>. We took a boat ride, <b>2 hr long</b>, with u in the middle of a lake surrounded by mountains. Soo beautiful baby.</p>
+      <p>The place was already like a painting, but u made everything more and more beautiful. I was looking at mountains, then at u, then mountains, then again u. Always u won. <b>loml</b>, i love you.</p>
+    </div></section>
+
+  <section id="scooty" class="scene"><div class="slides" data-caps="night market|night market|lights by the river"><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q109.jpg" alt=""><img class="m" src="img/q109.jpg" alt="night market"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q110.jpg" alt=""><img class="m" loading="lazy" src="img/q110.jpg" alt="night market"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q107.jpg" alt=""><img class="m" loading="lazy" src="img/q107.jpg" alt="lights by the river"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel ">
+      <div class="num">06 &middot; Night market</div>
+      <h2>That <em>scooty ride</em></h2>
+      <p>Then we went casually to the <b>night market on scooty</b>. That scooty ride, omgg, i can never forget. Wind, lights, u behind me holding tight. Just a normal ride but felt like movie scene.</p>
+      <p>I am soo grateful baby that u were with me in those moments. Thank you for coming in my life. <b>u complete me</b>, really.</p>
+    </div></section>
+
+  <section id="sorry" class="scene"><div class="slides" data-caps=""><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q101.jpg" alt=""><img class="m" src="img/q101.jpg" alt=""></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel sorry">
+      <div class="num">07 &middot; Our fight</div>
+      <h2>Baby, <em>i am sorry</em></h2>
+      <p>Then our fight. <b>I am sorry baby</b>. I had no knowledge that it was hurting u so much. If i knew, i will never do like that. It pains me that i made u sad, on a trip we planned with so much love.</p>
+      <p>But i am learning, i promise. With each passing second i will be a <b>better partner for u</b>. Better, best, and keep evolving, just for u. U deserve everything good, <b>loml</b>, and i will try every day to give that.</p>
+      <div class="quote">"i will keep growing, only for u."</div>
+    </div></section>
+
+  <section id="danang" class="scene"><div class="slides" data-caps="night beach|waves at night|Da Nang beach|Da Nang night"><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q111.jpg" alt=""><img class="m" src="img/q111.jpg" alt="night beach"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q112.jpg" alt=""><img class="m" loading="lazy" src="img/q112.jpg" alt="waves at night"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q114.jpg" alt=""><img class="m" loading="lazy" src="img/q114.jpg" alt="Da Nang beach"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t16.jpg" alt=""><img class="m" loading="lazy" src="img/t16.jpg" alt="Da Nang night"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel big">
+      <div class="num">08 &middot; Best decision</div>
+      <h2>Skip Hanoi &amp; Halong, <em>go Da Nang</em></h2>
+      <p>And then we made the <b>best decision of the trip</b>, we ditched Hanoi and Halong and went to <b>Da Nang</b>. So happy we did baby.</p>
+      <div class="route"><span>Hanoi</span><i>&times;</i><span>Halong</span><i>&times;</i><span>Da Nang &#10003;</span></div>
+      <p>On the flight we were at the <b>last seat</b>. Together, yesss. Last seat or first seat, who cares, as long as u are sitting beside me. With u it feels soo exciting and amazing, every small thing becomes an adventure. <b>i love you</b>, baby.</p>
+      <p>That night we went to the <b>beach</b>, and it was a really nice beach. Sound of waves, u next to me, nothing else needed. I wish that night never ends.</p>
+    </div></section>
+
+  <section id="bana" class="scene"><div class="slides" data-caps="Golden Bridge|hands of the mountain|castles|giant chess|golden moon|Kayser cafe vibes|dancing in the pillars|our pink corner|u in my arms|castle with u|holding u|sitting together|golden hour|hugs"><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q130.jpg" alt=""><img class="m" src="img/q130.jpg" alt="Golden Bridge"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q133.jpg" alt=""><img class="m" loading="lazy" src="img/q133.jpg" alt="hands of the mountain"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q152.jpg" alt=""><img class="m" loading="lazy" src="img/q152.jpg" alt="castles"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q141.jpg" alt=""><img class="m" loading="lazy" src="img/q141.jpg" alt="giant chess"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q165.jpg" alt=""><img class="m" loading="lazy" src="img/q165.jpg" alt="golden moon"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q159.jpg" alt=""><img class="m" loading="lazy" src="img/q159.jpg" alt="Kayser cafe vibes"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t01.jpg" alt=""><img class="m" loading="lazy" src="img/t01.jpg" alt="dancing in the pillars"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t04.jpg" alt=""><img class="m" loading="lazy" src="img/t04.jpg" alt="our pink corner"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t10.jpg" alt=""><img class="m" loading="lazy" src="img/t10.jpg" alt="u in my arms"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t11.jpg" alt=""><img class="m" loading="lazy" src="img/t11.jpg" alt="castle with u"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t12.jpg" alt=""><img class="m" loading="lazy" src="img/t12.jpg" alt="holding u"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t13.jpg" alt=""><img class="m" loading="lazy" src="img/t13.jpg" alt="sitting together"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t14.jpg" alt=""><img class="m" loading="lazy" src="img/t14.jpg" alt="golden hour"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t15.jpg" alt=""><img class="m" loading="lazy" src="img/t15.jpg" alt="hugs"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel big">
+      <div class="num">09 &middot; Bana Hills</div>
+      <h2>The best spot <em>one can ever go</em></h2>
+      <p>And then comes the day we went to <b>Bana Hills</b>, best spot one can ever go. And u beside me, that feeling was doubled, tripled, <b>hundred times</b>.</p>
+      <p>Such amazing height and such amazing views. Castles, statues, monuments, everything at one place, with <b>cable car</b> to go here and there. It was great baby. We were roaming and roaming and time passed so fast that it was already evening.</p>
+      <p>We spent the best time with each other, no phones, no tension. Then we went to <b>Kayser cafe</b>, explored and ate, it was nice. Sitting there with u, i thought, how lucky i am, <b>loml</b>.</p>
+    </div></section>
+
+  <section class="scene"><div class="slides" data-caps="our evening|us in the mirror"><div class="slide on"><img class="bgb" aria-hidden="true" src="img/t08.jpg" alt=""><img class="m" src="img/t08.jpg" alt="our evening"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/t09.jpg" alt=""><img class="m" loading="lazy" src="img/t09.jpg" alt="us in the mirror"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel ">
+      <div class="num">10 &middot; Night</div>
+      <h2>Then, <em>our hotel</em></h2>
+      <p>And then we had the <b>best time together in the hotel</b>. Just me and u, holding each other, talking, laughing, nothing to do and nowhere to go. That is my favourite kind of ending for a day baby.</p>
+    </div></section>
+
+  <section id="end">
+    <div class="card finale big">
+      <h2>Thank you, <em>baby</em></h2>
+      <p>Vietnam was beautiful, yes, but the most beautiful thing in the whole trip was u. Every mountain, every ride, every cafe, every fight and every making up, i want all of it with u only.</p>
+      <p><b>U complete me.</b> You are my <b>love of my life</b>, my loml, my home. <b>I love you</b> baby, today and for all my life. <span class="heart">&#10084;</span></p>
+      <div class="gallery two" style="max-width:460px;margin:26px auto 0"><div class="ph wide"><img loading="lazy" src="img/q115.jpg" alt="2026"><span>2026</span></div><div class="ph wide"><img loading="lazy" src="img/q119.jpg" alt="my love"><span>my love</span></div></div>
+      <div class="sig">&mdash; yours only, always</div>
+    </div>
+  </section>
+</main>
+
+<footer>Vietnam Diaries &middot; made with love, for u baby</footer>
+
+<script>
+  // reveal cards on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), {threshold: .15});
+  document.querySelectorAll('.card').forEach(c => io.observe(c));
+  // highlight current nav link
+  const links = [...document.querySelectorAll('nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin: '-40% 0px -55% 0px'});
+  secs.forEach(s => s && so.observe(s));
+  // photo slideshows
+  document.querySelectorAll('.scene').forEach(sc=>{
+    const sl=[...sc.querySelectorAll('.slide')], caps=(sc.querySelector('.slides').dataset.caps||'').split('|');
+    const cap=sc.querySelector('.cap'), dots=sc.querySelector('.dots'); let i=0;
+    sl.forEach(()=>dots.appendChild(document.createElement('i')));
+    const show=k=>{sl.forEach((s,j)=>s.classList.toggle('on',j===k));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k));cap.textContent=caps[k]||'';cap.style.display=caps[k]?'':'none'};
+    show(0); if(sl.length>1) setInterval(()=>{i=(i+1)%sl.length;show(i)},3800);
+    sc.querySelector('.tog').onclick=()=>sc.classList.toggle('hide');
+    dots.style.display=sl.length>1?'':'none';
+  });
+</script>
+</body>
+</html>
