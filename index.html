@@ -360,6 +360,74 @@
   .mem .go{background:linear-gradient(145deg,#b3202f,#8a1523);color:#fff3e6;border:0;box-shadow:0 6px 16px rgba(140,20,35,.35)}
   .mem .nv{background:transparent;color:#7a2a2c;border:1px solid rgba(122,42,44,.4)}
   @media(max-width:600px){.mapwrap{height:380vh}#mapsvg .mk text{font-size:34px}}
+
+  /* ===== jar of reasons ===== */
+  #jar{position:relative;z-index:5;width:min(100% - 24px,980px);margin:60px auto 0;padding:54px 18px 46px;text-align:center;border-radius:32px;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 55%,rgba(255,190,110,.20),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1px solid var(--stroke);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  #jarfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #jar>*:not(canvas){position:relative;z-index:2}
+  .jr-e{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold)}
+  .jr-t{font-family:'Caveat',cursive;font-weight:600;font-size:clamp(36px,7vw,60px);line-height:1;margin:8px 0 4px;color:#fff}
+  .jr-s{font-size:14px;color:var(--muted);margin-bottom:22px}
+  .jar-wrap{position:relative;width:min(300px,78vw);height:min(430px,108vw);margin:0 auto}
+  .jar-glow{position:absolute;left:50%;top:56%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,196,120,.55),rgba(255,150,120,.18) 40%,transparent 68%);animation:glw 5s ease-in-out infinite}
+  @keyframes glw{50%{opacity:.65;transform:translate(-50%,-50%) scale(1.08)}}
+  .jarbox{position:absolute;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .jarbox.rock{animation:rockj .9s ease}
+  @keyframes rockj{0%,100%{transform:rotate(0)}20%{transform:rotate(-3.5deg)}45%{transform:rotate(3deg)}70%{transform:rotate(-1.6deg)}}
+  .lid{position:absolute;left:11%;right:11%;top:0;height:11%;z-index:6;border-radius:12px 12px 8px 8px;transition:transform .7s cubic-bezier(.34,1.5,.5,1);transform-origin:20% 100%;
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 3px,transparent 3px 8px),linear-gradient(180deg,#f8d98c,#d79b3c 60%,#b87821);
+    box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.55)}
+  .lid.up{transform:translate(18px,-56px) rotate(-14deg)}
+  .neck{position:absolute;left:14%;right:14%;top:9%;height:9%;z-index:3;border:2px solid rgba(255,255,255,.45);border-bottom:0;border-radius:10px 10px 0 0;
+    background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 50%,rgba(255,255,255,.14))}
+  .jbody{position:absolute;left:0;right:0;top:17%;bottom:3%;z-index:3;overflow:hidden;
+    border:2px solid rgba(255,255,255,.5);border-radius:46px 46px 64px 64px/52px 52px 60px 60px;
+    background:linear-gradient(100deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 38%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.16));
+    box-shadow:inset 0 0 34px rgba(255,255,255,.22),inset 0 -22px 40px rgba(255,170,110,.18),0 26px 50px rgba(0,0,0,.45)}
+  .glass{position:absolute;inset:0;z-index:5;pointer-events:none;
+    background:linear-gradient(100deg,transparent 7%,rgba(255,255,255,.34) 11%,transparent 19%),linear-gradient(80deg,transparent 80%,rgba(255,255,255,.2) 84%,transparent 88%),
+      radial-gradient(ellipse at 50% 0,rgba(255,255,255,.22),transparent 40%)}
+  .jnotes{position:absolute;inset:0;z-index:2}
+  .jn{position:absolute;width:11.4%;aspect-ratio:1.55;border-radius:3px;box-shadow:0 2px 4px rgba(60,20,10,.35),inset 0 0 0 1px rgba(255,255,255,.35);transform:rotate(var(--r))}
+  .jn::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:1px;background:rgba(0,0,0,.14)}
+  .jn::before{content:"";position:absolute;left:50%;top:8%;bottom:8%;width:1px;background:rgba(0,0,0,.08)}
+  .jarbox.wig .jn{animation:jig var(--d) ease-in-out infinite}
+  @keyframes jig{0%,100%{transform:rotate(var(--r)) translate(0,0)}25%{transform:rotate(calc(var(--r) + 14deg)) translate(3px,-9px)}60%{transform:rotate(calc(var(--r) - 12deg)) translate(-3px,-5px)}}
+  .jshadow{position:absolute;left:8%;right:8%;bottom:-3%;height:5%;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(12px);z-index:0}
+  .jr-btn{margin-top:26px;font-family:'Caveat',cursive;font-size:28px;font-weight:600;color:#fff;cursor:pointer;padding:6px 34px 8px;border-radius:999px;
+    background:linear-gradient(145deg,rgba(255,122,168,.85),rgba(190,60,110,.85));border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 30px rgba(190,50,100,.45),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .2s}
+  .jr-btn:hover{transform:translateY(-2px) scale(1.03)}.jr-btn:disabled{opacity:.6;cursor:default}
+  .jr-count{margin-top:12px;font-size:13px;color:var(--muted);letter-spacing:.06em}
+  .jr-coll-btn{margin-top:14px;background:none;border:0;color:var(--gold);font-family:'Caveat',cursive;font-size:24px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  .jr-coll{display:none;margin-top:18px;text-align:left}
+  .jr-coll.show{display:block}
+  .jr-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+  .jr-tabs button{font:inherit;font-size:13px;padding:6px 16px;border-radius:999px;cursor:pointer;color:var(--muted);background:var(--glass);border:1px solid var(--stroke)}
+  .jr-tabs button.on{color:#fff;background:var(--glass-strong)}
+  .jr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .jr-item{position:relative;padding:14px 14px 12px;border-radius:4px;color:#5b2f2a;font-family:'Caveat',cursive;font-size:21px;line-height:1.15;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);transform:rotate(var(--r,0deg));transition:transform .25s}
+  .jr-item:hover{transform:rotate(0) scale(1.03)}
+  .jr-item .no{display:block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.25em;color:rgba(91,47,42,.55);margin-bottom:4px}
+  .jr-item .fv{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;cursor:pointer;color:#b3202f}
+  .jr-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-family:'Caveat',cursive;font-size:22px;padding:12px}
+
+  .fly{position:fixed;z-index:300;pointer-events:none;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);will-change:transform}
+  .fly::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:1px;background:rgba(0,0,0,.18)}
+  #reason{position:fixed;inset:0;z-index:310;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(14,6,20,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+  #reason.show{display:flex}
+  .rpaper{position:relative;width:min(100%,430px);padding:34px 28px 24px;border-radius:6px;text-align:center;color:#5b2f2a;box-shadow:0 36px 90px rgba(0,0,0,.6);
+    background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(120,80,60,.14) 33px 34px);clip-path:inset(46% 0 46% 0);transform:rotate(-2deg) scale(.92);
+    animation:unfold 1.1s .05s cubic-bezier(.3,1.1,.4,1) forwards}
+  @keyframes unfold{0%{clip-path:inset(47% 0 47% 0);transform:rotate(-8deg) scale(.55)}55%{clip-path:inset(0 0 0 0);transform:rotate(1deg) scale(1.03)}100%{clip-path:inset(0 0 0 0);transform:rotate(-1.2deg) scale(1)}}
+  .rpaper .no{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:rgba(91,47,42,.6)}
+  .rpaper p{font-family:'Caveat',cursive;font-size:clamp(28px,6vw,36px);line-height:1.2;margin:14px 0 20px;color:#4a2018}
+  .rpaper .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .rpaper .acts button{font-family:'Caveat',cursive;font-size:23px;cursor:pointer;border-radius:999px;padding:2px 20px;border:1px solid rgba(91,47,42,.35);background:rgba(255,255,255,.5);color:#7a2a2c}
+  .rpaper .acts .fav.on{background:#b3202f;color:#fff;border-color:#b3202f}
+  .rpaper .acts .nx{background:linear-gradient(145deg,#b3202f,#8a1523);color:#fff3e6;border:0}
 </style>
 </head>
 <body class="locked">
@@ -396,7 +464,7 @@
 <div class="grain"></div>
 
 <nav id="nav">
-  <a href="#top">Start</a><a href="#love">Counter</a><a href="#map">Map</a><a href="#blr">Bangalore</a><a href="#sapa">Sapa</a><a href="#fansi">Fansipan</a>
+  <a href="#top">Start</a><a href="#love">Counter</a><a href="#map">Map</a><a href="#jar">Jar</a><a href="#blr">Bangalore</a><a href="#sapa">Sapa</a><a href="#fansi">Fansipan</a>
   <a href="#belle">Belle Maison</a><a href="#ninh">Ninh Binh</a><a href="#scooty">Scooty</a><a href="#sorry">Sorry</a>
   <a href="#danang">Da Nang</a><a href="#bana">Bana Hills</a><a href="#end">Us</a>
 </nav>
@@ -448,6 +516,29 @@
     </div>
   </section>
   <div id="memory" aria-hidden="true"></div>
+
+  <section id="jar">
+    <canvas id="jarfx"></canvas>
+    <div class="jr-e">A jar of reasons</div>
+    <div class="jr-t">Little reasons, endless love.</div>
+    <div class="jr-s">100 little notes, all of them about why i love u, baby. tap the jar to shake it.</div>
+    <div class="jar-wrap">
+      <div class="jar-glow"></div><div class="jshadow"></div>
+      <div class="jarbox" id="jarbox" role="button" aria-label="shake the jar">
+        <div class="lid" id="jlid"></div><div class="neck"></div>
+        <div class="jbody"><div class="jnotes" id="jnotes"></div><div class="glass"></div></div>
+      </div>
+    </div>
+    <button class="jr-btn" id="jpick">Pick a love note</button>
+    <div class="jr-count" id="jcount"></div>
+    <button class="jr-coll-btn" id="jcollbtn">my collection</button>
+    <div class="jr-coll" id="jcoll">
+      <div class="jr-tabs"><button class="on" data-t="all">all found</button><button data-t="fav">&#9829; favourites</button></div>
+      <div class="jr-list" id="jlist"></div>
+    </div>
+  </section>
+  <div id="reason" aria-hidden="true"></div>
+
 
   <section id="blr" class="scene"><div class="slides" data-caps=""><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q101.jpg" alt=""><img class="m" src="img/q101.jpg" alt="Ninh Binh"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q004.jpg" alt=""><img class="m" loading="lazy" src="img/q004.jpg" alt="Sapa nights"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel ">
       <div class="num">01 &middot; 11th Oct</div>
@@ -802,6 +893,202 @@
     function close(){mem.classList.remove('show');mem.setAttribute('aria-hidden','true')}
     mem.addEventListener('click',e=>{if(e.target===mem)close()});
     addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  })();
+const REASONS = [
+"The way ur eyes close and ur whole face melts when u really laugh.",
+"U laughed like a little kid on that Sapa swing, and i just wanted to freeze that second forever.",
+"U stayed with me before the trip, and even packing bags with u felt like a holiday.",
+"In that overnight bus i kept looking at u and thinking, how did i get so lucky, baby.",
+"U looked so pretty even in that big cold jacket in Sapa, all wrapped up and still glowing.",
+"That painted conical hat in the Ninh Binh boat, u wore it like u were born for it.",
+"Two hours in that boat with u, and i never once checked the time.",
+"Ur shy smile when i click ur photo, little bit looking down, hands folded. I love that smile so much.",
+"U twirled in ur black dress in Bana Hills like a princess in a fairytale, and i stood there smiling like a fool.",
+"That red dress. I forgot where i was, honestly.",
+"U held me tight on the scooty and trusted me with the road. That trust means everything to me.",
+"Last seat of the flight, and u made it feel like first class.",
+"U were ready for a sudden plan change, Hanoi and Halong gone, Da Nang yes. U make every plan an adventure.",
+"U told me when i hurt u. It is not easy to say, and u said it, and we became stronger.",
+"U gave me the chance to be a better partner for u. I will not waste it, promise.",
+"U in ur glasses on those red-light stairs at Bana, so cute, i almost forgot the ride.",
+"The way u rest ur head on my shoulder in photos, like it belongs there only.",
+"U posed in front of those giant stone hands, and honestly the whole mountain was holding us both.",
+"Ur hair flying in the wind and u not even fixing it, just enjoying. Free and beautiful.",
+"U stayed down at Fansipan, but i still came back to u happier. U are my summit.",
+"The night beach with u, just waves and ur hand, nothing else needed.",
+"U in the pink phone booth corner, laughing, and me thinking: i want this forever.",
+"When u jumped into my arms among those red flowers, i felt i could carry u my whole life.",
+"The way u snuggled closer in the cold of Sapa, i never felt so warm.",
+"U enjoyed the night market lights like it was ur first time seeing lights. So much wonder in u.",
+"Ur smile in front of those orange lanterns in Sapa lit up the whole street, not the lanterns.",
+"On that glass skywalk u kissed me with the whole sky below us. I wasn't scared even little bit.",
+"At Kayser cafe i thought, i can do this ordinary life with u forever.",
+"The Golden Bridge was golden, but u were more.",
+"Selfies with u, every one little bit crooked, every one my favourite.",
+"U looked so happy above the clouds in that cable car, and i wanted to keep that look forever.",
+"I love how brave u are with new places, new food, new roads.",
+"U make me want to be a better man, not because u ask, just because u are u.",
+"U complete me. Not like a line in a song, like a fact.",
+"Ur laughter is my favourite sound, better than any song.",
+"The way u look at me when u think i am not looking.",
+"U make boring days feel special by just being there.",
+"I feel at home when u are near, even in a country so far from home.",
+"U see the good in me even when i cannot see it myself.",
+"U are stronger than u think, baby, i have seen it.",
+"Ur voice when u call me, my whole day becomes soft.",
+"U never make me feel small.",
+"With u, silence is also a conversation.",
+"U make me braver than i am.",
+"Ur hugs. That's it. That's the reason.",
+"U make my small jokes sound funny.",
+"I love how u care for people around u, it makes me proud to stand next to u.",
+"Because u chose me, and i will keep earning that every day.",
+"Ur eyes. I could write a whole diary about only ur eyes.",
+"The way u say 'baby' and my heart does a little dance.",
+"U make travelling not about places, only about who is beside me.",
+"Even when we are tired, u still smile at me.",
+"U turn every photo into a memory just by standing in it.",
+"U are my favourite hello and my hardest goodbye.",
+"U make me laugh when i am too serious.",
+"Because of u i understand what 'home' really means.",
+"I love ur patience with me, baby, i know i test it.",
+"U make me excited for tomorrow.",
+"Ur small thoughtful things, i notice every one of them.",
+"U light up a room without even trying.",
+"I love u in the morning, sleepy and soft and messy.",
+"U make even a traffic jam romantic.",
+"The way u hold my hand like u will never let go.",
+"U are my peace and my adventure together, how is that even possible.",
+"U make everything look beautiful just by being in it.",
+"When u are happy, u make everyone around u happy too.",
+"U make me want to stay. Always.",
+"U are my best friend and my loml, and i never have to choose.",
+"The way u say sorry and mean it, and the way u forgive, both make me love u more.",
+"U taught me to slow down and look at the clouds.",
+"Ur courage to love me, honestly.",
+"U are the first person i want to tell everything.",
+"U make ordinary food taste like a feast.",
+"Ur smile can fix my worst day in one second.",
+"I love how u fit perfectly in my arms.",
+"U make me proud to say 'my girl'.",
+"U look at the world with wonder, and u teach me to do the same.",
+"Every selfie of ours turns out a little better than it should, because of u.",
+"Because with u i feel safe to be completely myself.",
+"Ur small hand in mine, the best fit in the whole world.",
+"U never gave up on us, even in the hard moments.",
+"U make the future look bright.",
+"I love the way u say 'i love you' back.",
+"Ur kindness to strangers. I notice it, always.",
+"U are my calm after every storm.",
+"The way u get quiet and thoughtful, and i know there is a whole world inside u.",
+"U make me believe in forever.",
+"I love u in every outfit, but most when u are comfortable and just u.",
+"U are my favourite person to share dessert with.",
+"Because u are u. No other reason needed, but i gave u 100 anyway.",
+"Ur messages, ur 'where are u baby', every single one.",
+"U make me want to call home and say, i found her.",
+"Every sunset is better when u are watching it with me.",
+"I love how u dream, and i want to be in every dream.",
+"U gave me my best 2025 and my best 2026.",
+"I fall for u a little more every single day, and the counter above agrees.",
+"Ur sleepy 'hmm' at 2 am, everything about it.",
+"U are the answer to every question i ever had about love.",
+"I'd choose u in every city, every country, every lifetime.",
+"Because i love u. Simple, endless, forever. i love you, baby."
+];
+
+  // ===== jar of reasons =====
+  (function(){
+    const jarEl=document.getElementById('jar'); if(!jarEl) return;
+    const COLORS=['#ffd6e0','#ffe9b8','#d6f0e4','#d9dcff','#ffe0cc','#e8d6ff','#cfeefa','#fff3c4'];
+    const LS_SEEN='loveJarSeen', LS_FAV='loveJarFav';
+    const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+    const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+    let seen=load(LS_SEEN).filter(i=>i>=0&&i<REASONS.length), fav=load(LS_FAV);
+    const colorOf=i=>COLORS[(i*5+3)%COLORS.length];
+    const notesEl=document.getElementById('jnotes'), box=document.getElementById('jarbox'), lid=document.getElementById('jlid'), pick=document.getElementById('jpick');
+    // deterministic pile
+    let s=7; const rnd=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646};
+    const els=[];
+    for(let i=0;i<REASONS.length;i++){
+      const e=document.createElement('div');e.className='jn';
+      const fillTo=.80, depth=Math.pow(i/REASONS.length,.8)*fillTo; // 0 bottom .. fillTo
+      const y=1-depth-.14+(rnd()-.5)*.07, x=.07+rnd()*.78;
+      e.style.cssText=`left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;background:${COLORS[Math.floor(rnd()*COLORS.length)]};--r:${Math.round((rnd()-.5)*110)}deg;--d:${(.5+rnd()*.7).toFixed(2)}s;z-index:${Math.round((1-depth)*100)}`;
+      e.dataset.c=e.style.background;notesEl.appendChild(e);els.push(e);
+    }
+    // assign each reason an element (shuffled so picks come from all over the pile)
+    const order=[...els.keys()]; for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+    const elOf=i=>els[order[i]];
+    function sync(){
+      els.forEach(e=>e.style.display='');
+      seen.forEach(i=>{elOf(i).style.display='none'});
+      const left=REASONS.length-seen.length;
+      document.getElementById('jcount').textContent=left?`${seen.length} of ${REASONS.length} found · ${left} still waiting in the jar`:`all ${REASONS.length} found, baby. but my reasons never end, i love u more every day.`;
+      pick.textContent=left?'Pick a love note':'Fill the jar again';
+      renderList();
+    }
+    // shaking
+    function shake(){box.classList.remove('rock');void box.offsetWidth;box.classList.add('rock','wig');setTimeout(()=>box.classList.remove('wig'),1200)}
+    box.addEventListener('click',shake);box.addEventListener('mouseenter',()=>{box.classList.add('wig');setTimeout(()=>box.classList.remove('wig'),900)});
+    // reveal
+    const rv=document.getElementById('reason'); let busy=false;
+    function reveal(i,onclose){
+      rv.innerHTML=`<div class="rpaper" style="background-color:${colorOf(i)}"><div class="no">reason no. ${i+1} of ${REASONS.length}</div><p>${REASONS[i]}</p>
+        <div class="acts"><button class="fav${fav.includes(i)?' on':''}">${fav.includes(i)?'&#9829; kept':'&#9825; keep this one'}</button><button class="nx">${onclose==='pick'?'put it in my heart':'close'}</button></div></div>`;
+      rv.classList.add('show');rv.setAttribute('aria-hidden','false');
+      const fb=rv.querySelector('.fav');fb.onclick=()=>{toggleFav(i);const on=fav.includes(i);fb.classList.toggle('on',on);fb.innerHTML=on?'&#9829; kept':'&#9825; keep this one'};
+      rv.querySelector('.nx').onclick=closeRv;
+    }
+    function closeRv(){rv.classList.remove('show');rv.setAttribute('aria-hidden','true');busy=false}
+    rv.addEventListener('click',e=>{if(e.target===rv)closeRv()});addEventListener('keydown',e=>{if(e.key==='Escape'&&rv.classList.contains('show'))closeRv()});
+    function toggleFav(i){const k=fav.indexOf(i);k>=0?fav.splice(k,1):fav.push(i);save(LS_FAV,fav);renderList()}
+    // pick animation
+    pick.onclick=async()=>{
+      if(busy)return;
+      if(seen.length>=REASONS.length){seen=[];save(LS_SEEN,seen);sync();shake();return}
+      busy=true;pick.disabled=true;
+      const left=[];for(let i=0;i<REASONS.length;i++)if(!seen.includes(i))left.push(i);
+      const i=left[Math.floor(Math.random()*left.length)];
+      shake();lid.classList.add('up');await new Promise(r=>setTimeout(r,520));
+      const src=elOf(i), r=src.getBoundingClientRect(), jr=box.getBoundingClientRect();
+      const f=document.createElement('div');f.className='fly';f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:${colorOf(i)}`;document.body.appendChild(f);
+      src.style.display='none';
+      const cx=r.left+r.width/2, cy=r.top+r.height/2, tx=innerWidth/2-cx, ty=innerHeight/2-cy, topY=jr.top-90-cy;
+      const rot=parseFloat(getComputedStyle(src).getPropertyValue('--r'))||0;
+      const sc=Math.min(innerWidth*.6,300)/r.width;
+      const anim=f.animate([
+        {transform:`translate(0,0) rotate(${rot}deg) scale(1)`,opacity:1,offset:0},
+        {transform:`translate(${(jr.left+jr.width/2-cx)}px,${topY}px) rotate(${rot+200}deg) scale(2.4)`,opacity:1,offset:.38,easing:'cubic-bezier(.3,1.2,.5,1)'},
+        {transform:`translate(${tx}px,${ty}px) rotate(${rot+400}deg) scale(${sc})`,opacity:1,offset:.85},
+        {transform:`translate(${tx}px,${ty}px) rotate(${rot+400}deg) scale(${sc})`,opacity:0,offset:1}
+      ],{duration:1900,easing:'ease-in-out',fill:'forwards'});
+      setTimeout(()=>lid.classList.remove('up'),900);
+      await anim.finished.catch(()=>{});f.remove();
+      seen.push(i);save(LS_SEEN,seen);
+      reveal(i,'pick');sync();pick.disabled=false;
+    };
+    // collection
+    let tab='all';
+    function renderList(){
+      const list=document.getElementById('jlist'); const ids=(tab==='fav'?seen.filter(i=>fav.includes(i)):seen.slice().reverse());
+      const favOnly=tab==='fav'?fav.filter(i=>true):null; const use=tab==='fav'?fav.slice().reverse():ids;
+      list.innerHTML=use.length?use.map(i=>`<div class="jr-item" data-i="${i}" style="background:${colorOf(i)};--r:${((i*37)%7-3)}deg"><span class="no">NO. ${i+1}</span>${REASONS[i]}<button class="fv" data-f="${i}" aria-label="favourite">${fav.includes(i)?'&#9829;':'&#9825;'}</button></div>`).join('')
+        :`<div class="jr-empty">${tab==='fav'?'no favourites yet, tap the heart on a note you love':'pick a note and it will wait here for u'}</div>`;
+      list.querySelectorAll('.jr-item').forEach(el=>el.onclick=e=>{if(e.target.closest('.fv'))return;busy=true;reveal(+el.dataset.i,'view')});
+      list.querySelectorAll('.fv').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(+b.dataset.f)});
+    }
+    document.getElementById('jcollbtn').onclick=()=>document.getElementById('jcoll').classList.toggle('show');
+    document.querySelectorAll('.jr-tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.jr-tabs button').forEach(x=>x.classList.toggle('on',x===b));renderList()});
+    sync();
+    // floating hearts
+    const cv=document.getElementById('jarfx'), cx=cv.getContext('2d'); let W,H,hs=[],vis=false;
+    const fit=()=>{W=cv.width=jarEl.offsetWidth;H=cv.height=jarEl.offsetHeight};fit();addEventListener('resize',fit);
+    for(let i=0;i<26;i++)hs.push({x:Math.random(),y:Math.random(),s:9+Math.random()*18,v:.00014+Math.random()*.00024,p:Math.random()*6.3,a:.15+Math.random()*.3,c:Math.random()<.5?'#ff7aa8':'#ffd27a'});
+    new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop()}).observe(jarEl);
+    function loop(){ if(!vis)return; cx.clearRect(0,0,W,H);
+      hs.forEach(h=>{h.y-=h.v*16;if(h.y<-.05){h.y=1.05;h.x=Math.random()}cx.globalAlpha=h.a;cx.fillStyle=h.c;cx.font=h.s+'px serif';cx.fillText('♥',h.x*W+Math.sin(h.y*7+h.p)*12,h.y*H)});
+      requestAnimationFrame(loop)}
   })();
 </script>
 </body>
