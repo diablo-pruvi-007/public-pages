@@ -439,7 +439,7 @@
   // ===== romantic envelope entrance =====
   (function(){
     const gate=document.getElementById('gate'); if(!gate) return;
-    if(location.hash && location.hash.length>1){gate.remove();document.body.classList.add('opened');return}
+    if(location.hash && location.hash.length>1 && location.hash!=='#top'){gate.remove();document.body.classList.remove('locked');document.body.classList.add('opened');return}
     document.body.classList.add('locked');
     const stage=document.getElementById('stage'), letter=document.getElementById('letter'), bgm=document.getElementById('bgm'), mtog=document.getElementById('mtog');
     const wait=ms=>new Promise(r=>setTimeout(r,ms));
