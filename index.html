@@ -290,9 +290,8 @@
   .lv-box{padding:22px 14px 18px;border-radius:20px;background:rgba(255,255,255,.5);border:1px solid rgba(150,100,70,.22);box-shadow:0 10px 26px rgba(110,60,30,.12)}
   .lv-box h3{font-family:'Caveat',cursive;font-size:clamp(24px,4vw,32px);color:#7a2a2c;font-weight:600;margin-bottom:2px}
   .lv-box .since{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#a0634f;margin-bottom:16px}
-  .lv-units{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 6px}
+  .lv-units{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 6px}
   .lv-u b{display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(26px,4.6vw,40px);line-height:1;color:#5b2f2a;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1}
-  .lv-u:nth-child(n+3){grid-column:1/-1}
   .lv-u b{white-space:nowrap}
   .lv-u>span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#a0634f;display:block;margin-top:5px}
   .roll{display:inline-flex;height:1.1em;overflow:hidden;vertical-align:top;line-height:1.1em}
@@ -815,16 +814,22 @@
           el.appendChild(c)})}
       [...str].forEach((ch,i)=>{ if(/\d/.test(ch)){const st=el.children[i].firstChild;st.style.transform=`translateY(${-(+ch)*1.1}em)`}});
     }
-    function build(box){
-      box.innerHTML=['days','hours','minutes','seconds'].map(u=>`<div class="lv-u"><b data-u="${u}"></b><span>${u}</span></div>`).join('');
+    const fmtK=n=>n>=1000?(n/1000).toFixed(n%1000?1:0).replace(/\.0$/,'')+'k':String(n);
+    const LBL={years:'years',months:'months',days:'days',hours:'hrs',minutes:'min',seconds:'sec'};
+    function diff(a,b){ // calendar breakdown a -> b (not cumulative)
+      let y=b.getFullYear()-a.getFullYear(), mo=b.getMonth()-a.getMonth(), d=b.getDate()-a.getDate(),
+          h=b.getHours()-a.getHours(), mi=b.getMinutes()-a.getMinutes(), s=b.getSeconds()-a.getSeconds();
+      if(s<0){s+=60;mi--} if(mi<0){mi+=60;h--} if(h<0){h+=24;d--}
+      if(d<0){d+=new Date(b.getFullYear(),b.getMonth(),0).getDate();mo--} if(mo<0){mo+=12;y--}
+      return {years:y,months:mo,days:d,hours:h,minutes:mi,seconds:s};
     }
-    document.querySelectorAll('.lv-units').forEach(build);
     function tick(){
-      const now=Date.now();
+      const now=new Date();
       document.querySelectorAll('.lv-units').forEach(box=>{
-        const s=box.dataset.since==='story'?LOVE_START:TRIP_START; let sec=Math.max(0,Math.floor((now-s.getTime())/1000));
-        const v={days:Math.floor(sec/86400),hours:Math.floor(sec/3600),minutes:Math.floor(sec/60),seconds:sec};
-        box.querySelectorAll('b').forEach(b=>setRoll(b,fmt(v[b.dataset.u])));
+        const s=box.dataset.since==='story'?LOVE_START:TRIP_START; const v=s>now?diff(now,now):diff(s,now);
+        const keys=['years','months','days','hours','minutes','seconds'].filter(k=>k!=='years'||v.years>0);
+        if(box._k!==keys.join()){box._k=keys.join();box.innerHTML=keys.map(u=>`<div class="lv-u"><b data-u="${u}"></b><span>${LBL[u]}</span></div>`).join('')}
+        box.querySelectorAll('.lv-u').forEach(u=>{const b=u.querySelector('b'),k=b.dataset.u;setRoll(b,fmtK(v[k]));if(v[k]===1&&/s$/.test(LBL[k]))u.querySelector('span').textContent=LBL[k].slice(0,-1)});
       });
     }
     tick(); setInterval(tick,1000);
@@ -844,7 +849,7 @@
       if(days<0){res.innerHTML=`that is ${pl(-days,'day')} before we started, baby. <em>I was waiting for u</em> &#10084;<small>our story begins on 17 Aug 2025</small>`;return}
       if(days===0){res.innerHTML='<em>Day 1.</em> the day everything began &#10084;';return}
       const [y,m,d]=ymd(LOVE_START,t), parts=[]; if(y)parts.push(pl(y,'year')); if(m)parts.push(pl(m,'month')); if(d||!parts.length)parts.push(pl(d,'day'));
-      res.innerHTML=`<em>${parts.join(', ')}</em> together, baby<small>${fmt(days)} days &middot; ${fmt(days*24)} hours &middot; ${fmt(days*1440)} minutes of loving u</small>`;
+      res.innerHTML=`<em>${parts.join(', ')}</em> together, baby`;
     }
     inp.value=iso(new Date()); inp.addEventListener('input',calc); calc();
     document.querySelectorAll('.lv-chips button').forEach(b=>b.onclick=()=>{inp.value=b.dataset.d==='today'?iso(new Date()):b.dataset.d;calc()});
