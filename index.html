@@ -271,6 +271,47 @@
     background:var(--glass-strong);border:1px solid var(--stroke);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:none}
   body.opened .tog-music.has{display:block}
   @media (prefers-reduced-motion:reduce){#stage{animation:none}}
+
+  /* ===== love counter keepsake ===== */
+  #love{position:relative;z-index:5;width:min(100% - 28px,980px);margin:30px auto 0;padding:56px 22px 40px;text-align:center;
+    border-radius:30px;color:#5b2f2a;transform:rotate(-.5deg);
+    background:radial-gradient(ellipse at 30% 0%,#fff7e8,transparent 60%),linear-gradient(160deg,#f8ecd6,#efdcbb);
+    box-shadow:0 34px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.6),inset 0 0 60px rgba(150,90,50,.12);overflow:hidden}
+  #love::before{content:"";position:absolute;inset:0;opacity:.45;mix-blend-mode:multiply;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='8'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .28  0 0 0 .4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  #love .tape{position:absolute;top:-10px;left:50%;width:120px;height:30px;margin-left:-60px;transform:rotate(-2deg);background:rgba(255,222,170,.7);box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:2}
+  #lovefx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  #love>*:not(canvas):not(.tape){position:relative;z-index:2}
+  .lv-eyebrow{font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:#a0634f;font-weight:500}
+  .lv-title{font-family:'Caveat',cursive;font-weight:600;font-size:clamp(40px,8vw,70px);line-height:1;margin:10px 0 6px;color:#7a2a2c}
+  .lv-sub{font-family:'Caveat',cursive;font-size:clamp(20px,3.6vw,26px);color:#8a5240}
+  .lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:32px}
+  .lv-box{padding:22px 14px 18px;border-radius:20px;background:rgba(255,255,255,.5);border:1px solid rgba(150,100,70,.22);box-shadow:0 10px 26px rgba(110,60,30,.12)}
+  .lv-box h3{font-family:'Caveat',cursive;font-size:clamp(24px,4vw,32px);color:#7a2a2c;font-weight:600;margin-bottom:2px}
+  .lv-box .since{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#a0634f;margin-bottom:16px}
+  .lv-units{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 6px}
+  .lv-u b{display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(26px,4.6vw,40px);line-height:1;color:#5b2f2a;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1}
+  .lv-u:last-child{grid-column:1/-1}
+  .lv-u b{white-space:nowrap}
+  .lv-u>span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#a0634f;display:block;margin-top:5px}
+  .roll{display:inline-flex;height:1.1em;overflow:hidden;vertical-align:top;line-height:1.1em}
+  .roll .strip{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.34,1.45,.5,1)}
+  .roll .strip i{display:block;height:1.1em;line-height:1.1em;font-style:normal;text-align:center;width:.62em}
+  .roll.sep{width:auto;padding:0 .03em}
+  .lv-cap{font-family:'Caveat',cursive;font-size:clamp(20px,3.4vw,25px);color:#8a5240;margin-top:14px}
+  .lv-end{font-family:'Caveat',cursive;font-size:clamp(26px,4.6vw,36px);color:#7a2a2c;margin-top:30px}
+  .lv-calc{margin:32px auto 0;max-width:640px;padding:22px 20px;border-radius:20px;background:rgba(255,255,255,.45);border:1px dashed rgba(150,100,70,.4);text-align:left}
+  .lv-calc h3{font-family:'Caveat',cursive;font-size:clamp(26px,4.4vw,34px);color:#7a2a2c;font-weight:600;text-align:center}
+  .lv-calc .note{font-size:12.5px;color:#9a6a58;text-align:center;margin-bottom:14px}
+  .lv-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+  .lv-row input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid rgba(150,100,70,.4);background:#fffaf0;color:#5b2f2a}
+  .lv-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+  .lv-chips button{font-family:'Caveat',cursive;font-size:20px;padding:3px 14px;border-radius:999px;cursor:pointer;color:#7a2a2c;background:#fff6e6;border:1px solid rgba(150,100,70,.35)}
+  .lv-chips button:hover{background:#ffe9cf}
+  .lv-res{font-family:'Caveat',cursive;font-size:clamp(24px,4.4vw,32px);text-align:center;color:#5b2f2a;line-height:1.25;min-height:2.6em}
+  .lv-res small{display:block;font-family:'Inter',sans-serif;font-size:13px;color:#9a6a58;margin-top:6px}
+  .lv-res em{color:#b3202f;font-style:normal}
+  @media(max-width:700px){.lv-grid{grid-template-columns:1fr}#love{padding:50px 14px 32px}}
 </style>
 </head>
 <body class="locked">
@@ -307,7 +348,7 @@
 <div class="grain"></div>
 
 <nav id="nav">
-  <a href="#top">Start</a><a href="#blr">Bangalore</a><a href="#sapa">Sapa</a><a href="#fansi">Fansipan</a>
+  <a href="#top">Start</a><a href="#love">Counter</a><a href="#blr">Bangalore</a><a href="#sapa">Sapa</a><a href="#fansi">Fansipan</a>
   <a href="#belle">Belle Maison</a><a href="#ninh">Ninh Binh</a><a href="#scooty">Scooty</a><a href="#sorry">Sorry</a>
   <a href="#danang">Da Nang</a><a href="#bana">Bana Hills</a><a href="#end">Us</a>
 </nav>
@@ -326,6 +367,30 @@
     <div class="polas"><div class="pola"><img src="img/q095.jpg" alt=""></div><div class="pola"><img src="img/q060.jpg" alt=""></div><div class="pola"><img src="img/q133.jpg" alt=""></div></div>
     <div class="scroll">scroll down baby &darr;</div>
   </header>
+
+  <section id="love">
+    <div class="tape"></div><canvas id="lovefx"></canvas>
+    <div class="lv-eyebrow">Every moment with you</div>
+    <div class="lv-title">I'd choose you again.</div>
+    <div class="lv-sub">a little keepsake, counting every second with u, baby</div>
+    <div class="lv-grid">
+      <div class="lv-box" id="boxStory"><h3>Our story</h3><div class="since">since 17 aug 2025</div><div class="lv-units" data-since="story"></div>
+        <div class="lv-cap">and still falling for u a little more every day.</div></div>
+      <div class="lv-box" id="boxTrip"><h3>Our trip</h3><div class="since">since 11 oct 2026</div><div class="lv-units" data-since="trip"></div>
+        <div class="lv-cap">since our Vietnam adventure began.</div></div>
+    </div>
+    <div class="lv-calc">
+      <h3>Love calculator</h3><div class="note">pick any date and see how long we were together till then, loml</div>
+      <div class="lv-row"><input type="date" id="calcDate" min="2000-01-01"></div>
+      <div class="lv-chips">
+        <button data-d="2025-08-17">day 1</button><button data-d="2025-12-25">first Christmas</button><button data-d="2026-02-14">Valentine's</button>
+        <button data-d="2026-10-11">Vietnam day</button><button data-d="2027-08-17">2 years</button><button data-d="today">today</button>
+      </div>
+      <div class="lv-res" id="calcRes"></div>
+    </div>
+    <div class="lv-end">I love you, baby. every second.</div>
+  </section>
+
 
   <section id="blr" class="scene"><div class="slides" data-caps=""><div class="slide on"><img class="bgb" aria-hidden="true" src="img/q101.jpg" alt=""><img class="m" src="img/q101.jpg" alt="Ninh Binh"></div><div class="slide"><img class="bgb" aria-hidden="true" loading="lazy" src="img/q004.jpg" alt=""><img class="m" loading="lazy" src="img/q004.jpg" alt="Sapa nights"></div></div><div class="shade"></div><div class="cap"></div><div class="dots"></div><button class="tog" aria-label="hide text">&#9996;</button><div class="card panel ">
       <div class="num">01 &middot; 11th Oct</div>
@@ -504,6 +569,66 @@
     document.getElementById('yes').onclick=()=>enter(true);
     document.getElementById('no').onclick=()=>enter(false);
     mtog.onclick=()=>{if(bgm.paused){bgm.play();mtog.style.opacity=1}else{bgm.pause();mtog.style.opacity=.5}};
+  })();
+
+  // ===== love counter (edit these dates) =====
+  const LOVE_START = new Date(2025, 7, 17);   // 17 Aug 2025 - relationship start
+  const TRIP_START = new Date(2026, 9, 11);   // 11 Oct 2026 - Vietnam trip start
+  (function(){
+    const fmt=n=>n.toLocaleString('en-US');
+    function setRoll(el,str){
+      if(el._s===str)return; const prev=el._s||''; el._s=str;
+      if(prev.length!==str.length){el.innerHTML='';
+        [...str].forEach(ch=>{const c=document.createElement('span');
+          if(/\d/.test(ch)){c.className='roll';const st=document.createElement('span');st.className='strip';
+            for(let d=0;d<10;d++){const i=document.createElement('i');i.textContent=d;st.appendChild(i)}c.appendChild(st)}
+          else{c.className='roll sep';c.textContent=ch}
+          el.appendChild(c)})}
+      [...str].forEach((ch,i)=>{ if(/\d/.test(ch)){const st=el.children[i].firstChild;st.style.transform=`translateY(${-(+ch)*1.1}em)`}});
+    }
+    function build(box){
+      box.innerHTML=['days','hours','minutes','seconds'].map(u=>`<div class="lv-u"><b data-u="${u}"></b><span>${u}</span></div>`).join('');
+    }
+    document.querySelectorAll('.lv-units').forEach(build);
+    function tick(){
+      const now=Date.now();
+      document.querySelectorAll('.lv-units').forEach(box=>{
+        const s=box.dataset.since==='story'?LOVE_START:TRIP_START; let sec=Math.max(0,Math.floor((now-s.getTime())/1000));
+        const v={days:Math.floor(sec/86400),hours:Math.floor(sec/3600),minutes:Math.floor(sec/60),seconds:sec};
+        box.querySelectorAll('b').forEach(b=>setRoll(b,fmt(v[b.dataset.u])));
+      });
+    }
+    tick(); setInterval(tick,1000);
+
+    // calculator
+    const inp=document.getElementById('calcDate'), res=document.getElementById('calcRes');
+    const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    function ymd(a,b){ // whole years, months, days from a to b (a<=b)
+      let y=b.getFullYear()-a.getFullYear(), m=b.getMonth()-a.getMonth(), d=b.getDate()-a.getDate();
+      if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()} if(m<0){y--;m+=12} return [y,m,d];
+    }
+    const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+    function calc(){
+      if(!inp.value){res.innerHTML='';return}
+      const [Y,M,D]=inp.value.split('-').map(Number); const t=new Date(Y,M-1,D);
+      const days=Math.round((t-LOVE_START)/86400000);
+      if(days<0){res.innerHTML=`that is ${pl(-days,'day')} before we started, baby. <em>I was waiting for u</em> &#10084;<small>our story begins on 17 Aug 2025</small>`;return}
+      if(days===0){res.innerHTML='<em>Day 1.</em> the day everything began &#10084;';return}
+      const [y,m,d]=ymd(LOVE_START,t), parts=[]; if(y)parts.push(pl(y,'year')); if(m)parts.push(pl(m,'month')); if(d||!parts.length)parts.push(pl(d,'day'));
+      res.innerHTML=`<em>${parts.join(', ')}</em> together, baby<small>${fmt(days)} days &middot; ${fmt(days*24)} hours &middot; ${fmt(days*1440)} minutes of loving u</small>`;
+    }
+    inp.value=iso(new Date()); inp.addEventListener('input',calc); calc();
+    document.querySelectorAll('.lv-chips button').forEach(b=>b.onclick=()=>{inp.value=b.dataset.d==='today'?iso(new Date()):b.dataset.d;calc()});
+
+    // floating hearts
+    const cv=document.getElementById('lovefx'), cx=cv.getContext('2d'), sec=document.getElementById('love'); let W,H,hs=[],vis=false;
+    const fit=()=>{W=cv.width=sec.offsetWidth;H=cv.height=sec.offsetHeight};fit();addEventListener('resize',fit);
+    for(let i=0;i<22;i++)hs.push({x:Math.random(),y:Math.random(),s:8+Math.random()*16,v:.00012+Math.random()*.0002,p:Math.random()*6.3,a:.12+Math.random()*.22});
+    new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop()}).observe(sec);
+    function loop(){ if(!vis)return; cx.clearRect(0,0,W,H);
+      hs.forEach(h=>{h.y-=h.v*16;if(h.y<-.05){h.y=1.05;h.x=Math.random()}
+        cx.globalAlpha=h.a;cx.fillStyle='#c2303f';cx.font=h.s+'px serif';cx.fillText('♥',h.x*W+Math.sin(h.y*8+h.p)*10,h.y*H)});
+      requestAnimationFrame(loop)}
   })();
 </script>
 </body>
