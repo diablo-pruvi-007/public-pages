@@ -428,6 +428,72 @@
   .rpaper .acts button{font-family:'Caveat',cursive;font-size:23px;cursor:pointer;border-radius:999px;padding:2px 20px;border:1px solid rgba(91,47,42,.35);background:rgba(255,255,255,.5);color:#7a2a2c}
   .rpaper .acts .fav.on{background:#b3202f;color:#fff;border-color:#b3202f}
   .rpaper .acts .nx{background:linear-gradient(145deg,#b3202f,#8a1523);color:#fff3e6;border:0}
+
+  /* ===== hidden hearts treasure hunt ===== */
+  .hh{position:absolute;z-index:8;border:0;background:none;cursor:pointer;line-height:1;padding:8px;-webkit-tap-highlight-color:transparent;
+    font-size:22px;color:#ffc3d6;opacity:.5;text-shadow:0 0 10px rgba(255,170,200,.9);animation:hhtw 3.2s ease-in-out infinite;transition:transform .3s,opacity .3s}
+  .hh:hover,.hh:focus-visible{opacity:1;transform:scale(1.35)}
+  .hh.star{color:#fff3b0;text-shadow:0 0 12px rgba(255,235,150,.95);font-size:20px}
+  .hh.found{opacity:.22;animation:none;filter:grayscale(.7)}
+  @keyframes hhtw{0%,100%{opacity:.3;transform:scale(.9)}50%{opacity:.7;transform:scale(1.08)}}
+  .hh.water::before,.hh.water::after{content:"";position:absolute;left:50%;top:60%;width:20px;height:8px;border:1px solid rgba(255,255,255,.55);border-radius:50%;transform:translate(-50%,-50%);animation:rip 2.8s ease-out infinite}
+  .hh.water::after{animation-delay:1.4s}
+  @keyframes rip{from{width:8px;height:3px;opacity:.9}to{width:48px;height:16px;opacity:0}}
+  .hh-note{position:absolute;z-index:1;width:54px;height:40px;left:50%;margin-left:36px;bottom:-4px;border:0;cursor:pointer;background:#fff3d6;
+    box-shadow:0 4px 10px rgba(0,0,0,.4);transform:rotate(14deg);border-radius:2px;color:#c2303f;font-size:15px;padding:0;opacity:.85;transition:transform .3s}
+  .hh-note::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 50%,rgba(150,100,60,.2) 50%)}
+  .hh-note:hover{transform:rotate(6deg) translateY(-6px)}
+  .polas{position:relative}
+  #love .hh{right:16px;bottom:12px}
+  .hhs{position:absolute;pointer-events:none}
+  .hunt-pill{position:fixed;left:16px;bottom:16px;z-index:30;height:44px;padding:0 16px;border-radius:999px;cursor:pointer;color:#fff;font-size:15px;display:none;align-items:center;gap:8px;
+    background:var(--glass-strong);border:1px solid var(--stroke);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  body.opened .hunt-pill{display:flex}
+  .hunt-pill b{color:var(--pink)}
+  .hunt-pill.pulse{animation:hp 1.2s ease 2}
+  @keyframes hp{50%{transform:scale(1.15);box-shadow:0 0 24px rgba(255,122,168,.8)}}
+  #hunt,#secret{position:fixed;inset:0;z-index:320;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(14,6,20,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #hunt.show,#secret.show{display:flex}
+  .hpanel{position:relative;width:min(100%,520px);max-height:90vh;overflow:auto;padding:28px 24px 22px;border-radius:26px;color:var(--text);
+    background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    box-shadow:0 40px 100px rgba(0,0,0,.6);animation:memin .7s cubic-bezier(.3,1.5,.5,1)}
+  .hpanel h3{font-family:'Caveat',cursive;font-size:clamp(30px,6vw,40px);font-weight:600;text-align:center;line-height:1}
+  .hpanel .x{position:absolute;top:10px;right:14px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer}
+  .hearts7{display:flex;justify-content:center;gap:8px;margin:14px 0 4px;font-size:26px}
+  .hearts7 i{font-style:normal;color:rgba(255,255,255,.25);transition:.5s}
+  .hearts7 i.on{color:#ff7aa8;text-shadow:0 0 14px rgba(255,122,168,.9)}
+  .hcount{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+  .hrow{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px;color:var(--muted)}
+  .hrow.on{cursor:pointer;color:#fff;background:rgba(255,122,168,.14)}
+  .hrow .n{font-family:'Caveat',cursive;font-size:22px;color:var(--gold);line-height:1}
+  .hlock{margin-top:16px;text-align:center;font-family:'Caveat',cursive;font-size:22px;color:var(--gold)}
+  .hlock small{display:block;font-family:'Inter',sans-serif;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .hgo{margin-top:12px;font-family:'Caveat',cursive;font-size:25px;color:#fff;cursor:pointer;padding:4px 26px;border-radius:999px;border:0;background:linear-gradient(145deg,#ff7aa8,#c13d73);box-shadow:0 10px 24px rgba(190,50,100,.5)}
+  .spaper{position:relative;width:min(100%,480px);max-height:92vh;overflow:auto;padding:30px 24px 22px;border-radius:8px;text-align:center;color:#5b2f2a;
+    background:radial-gradient(ellipse at 20% 0,#fff8ea,transparent 60%),linear-gradient(160deg,#f8ecd6,#ecd8b4);box-shadow:0 40px 100px rgba(0,0,0,.6);animation:memin .8s cubic-bezier(.3,1.5,.5,1)}
+  .spaper .k{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#a0634f}
+  .spaper h3{font-family:'Caveat',cursive;font-weight:600;font-size:clamp(30px,6vw,40px);color:#7a2a2c;margin:6px 0 12px;line-height:1.05}
+  .spaper .ph1{width:62%;margin:0 auto 14px;background:#fff;padding:6px 6px 22px;box-shadow:0 10px 26px rgba(60,30,10,.35);transform:rotate(-3deg)}
+  .spaper .ph1 img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+  .spaper p{font-family:'Caveat',cursive;font-size:clamp(23px,4.6vw,28px);line-height:1.22;margin:0 0 16px}
+  .spaper .cl{font-family:'Caveat',cursive;font-size:23px;cursor:pointer;border-radius:999px;padding:2px 24px;border:0;color:#fff3e6;background:linear-gradient(145deg,#b3202f,#8a1523)}
+  .bursth{position:fixed;z-index:400;pointer-events:none;font-size:18px;color:#ff7aa8;text-shadow:0 0 10px rgba(255,150,190,.9)}
+  .rainh{position:fixed;top:-30px;z-index:400;pointer-events:none;will-change:transform}
+  .flashg{position:fixed;inset:0;z-index:399;pointer-events:none;background:radial-gradient(circle,rgba(255,220,160,.55),transparent 60%);animation:fg 2.2s ease-out forwards}
+  @keyframes fg{from{opacity:1}to{opacity:0}}
+  #final{display:none;position:relative;z-index:5;width:min(100% - 24px,860px);margin:70px auto 0;padding:48px 20px 40px;text-align:center;border-radius:30px;color:#5b2f2a;
+    background:radial-gradient(ellipse at 30% 0%,#fff7e8,transparent 60%),linear-gradient(160deg,#f8ecd6,#efdcbb);box-shadow:0 34px 80px rgba(0,0,0,.5);overflow:hidden}
+  #final.on{display:block;animation:memin 1.2s cubic-bezier(.3,1.2,.5,1)}
+  #final .tape{position:absolute;top:-10px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(255,222,170,.7);transform:rotate(-2deg);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  #final .e{font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:#a0634f}
+  #final h2{font-family:'Caveat',cursive;font-weight:600;font-size:clamp(40px,8vw,64px);color:#7a2a2c;margin:8px 0 18px;-webkit-text-fill-color:#7a2a2c;background:none}
+  #final video{width:min(100%,360px);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 20px 50px rgba(60,30,10,.45);display:block;margin:0 auto 6px}
+  #final .vc{font-family:'Caveat',cursive;font-size:20px;color:#8a5240;margin-bottom:24px}
+  #final .letter{max-width:600px;margin:0 auto;padding:26px 24px;text-align:left;border-radius:6px;background:#fffaf0;box-shadow:0 14px 34px rgba(80,40,20,.25);
+    background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(150,110,80,.16) 31px 32px);font-family:'Caveat',cursive;font-size:clamp(23px,4.4vw,28px);line-height:32px;color:#4a2018}
+  #final .letter p{font:inherit;color:inherit;margin:0 0 16px;line-height:32px}
+  #final .letter .sg{text-align:right;color:#8a4a3a}
+  @media(max-width:600px){.hunt-pill{bottom:12px;left:12px}}
 </style>
 </head>
 <body class="locked">
@@ -623,6 +689,20 @@
       <div class="gallery two" style="max-width:460px;margin:26px auto 0"><div class="ph wide"><img loading="lazy" src="img/q115.jpg" alt="2026"><span>2026</span></div><div class="ph wide"><img loading="lazy" src="img/q119.jpg" alt="my love"><span>my love</span></div></div>
       <div class="sig">&mdash; yours only, always</div>
     </div>
+  </section>
+  <section id="final" aria-label="one last surprise">
+    <div class="tape"></div>
+    <div class="e">One last surprise</div>
+    <h2>U found all of me, baby.</h2>
+    <video controls playsinline preload="none" poster="img/q077.jpg" src="final.mp4"></video>
+    <div class="vc">a little film of us, made with love</div>
+    <div class="letter" id="theletter"><p>My baby,</p>
+      <p>If u are reading this, u found all seven pieces of my heart. Honestly, u already had the whole thing from the very start.</p>
+      <p>17 August 2025 changed my life. Since then every day with u is my favourite day. In Vietnam i saw u laughing on the swing, standing above the clouds, smiling in the boat, walking on the night beach in ur red dress. Every single picture, i fall for u again.</p>
+      <p>I am sorry for the times i hurt u. I am learning, baby, and i promise to keep learning, only for u.</p>
+      <p>Thank you for loving me, for choosing me, for being my home. <b>U complete me.</b> U are the love of my life, my loml.</p>
+      <p>Whatever comes next, i want it with u. I love you. Always.</p>
+      <p class="sg">&mdash; yours only &#10084;</p></div>
   </section>
 </main>
 
@@ -1089,6 +1169,82 @@ const REASONS = [
     function loop(){ if(!vis)return; cx.clearRect(0,0,W,H);
       hs.forEach(h=>{h.y-=h.v*16;if(h.y<-.05){h.y=1.05;h.x=Math.random()}cx.globalAlpha=h.a;cx.fillStyle=h.c;cx.font=h.s+'px serif';cx.fillText('♥',h.x*W+Math.sin(h.y*7+h.p)*12,h.y*H)});
       requestAnimationFrame(loop)}
+  })();
+
+  // ===== hidden hearts treasure hunt =====
+  (function(){
+    const HEARTS=[
+      {id:'cloud',hint:"Where the clouds touch a swing, something is shining.",t:"A heart in the clouds",k:'photo',img:'q077',m:"Found me! In this red dress u looked like a queen of the mountains, baby. Even the clouds moved aside to look at u."},
+      {id:'note',hint:"A tiny note is hiding behind the first photographs.",t:"A secret note",k:'text',m:"Since 17 August 2025 my favourite thing in the whole world is making u laugh. That's the secret. Now u know."},
+      {id:'water',hint:"Some hearts float. Look for ripples on the still water.",t:"The heart on the water",k:'photo',img:'q098',m:"A pretty girl in a boat, smiling like she owns the whole lake. Even the water was jealous of u, loml."},
+      {id:'star',hint:"On the night beach, one star is not like the others.",t:"A star for u",k:'photo',img:'q113',m:"One star fell from the sky that night and landed in ur red dress, i swear. I wished for u again. i love you."},
+      {id:'castle',hint:"A castle on our map has a window that never sleeps.",t:"The castle's secret",k:'photo',img:'q151',m:"Inside this castle i hid one wish: let me hold ur hand in every lifetime. U are my princess, baby."},
+      {id:'jar',hint:"Not every little thing in the jar is made of paper.",t:"The golden heart",k:'photo',img:'q129',m:"U are the reason this jar has no end. 100 reasons are only the beginning, baby. U complete me."},
+      {id:'stamp',hint:"Our keepsake has a little postmark in its corner.",t:"The postmark",k:'photo',img:'q127',m:"Stamped, sealed, delivered: all my love, to u, forever. i love you."}
+    ];
+    const LS='heartHunt'; const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}};
+    let found=load().filter(id=>HEARTS.some(h=>h.id===id));
+    const $=id=>document.getElementById(id), body=document.body;
+    const pill=document.createElement('button');pill.className='hunt-pill';pill.setAttribute('aria-label','hidden hearts');body.appendChild(pill);
+    const hunt=document.createElement('div');hunt.id='hunt';body.appendChild(hunt);
+    const sec=document.createElement('div');sec.id='secret';body.appendChild(sec);
+    // ---- place hidden hearts
+    const mkBtn=(cls,txt,id,parent,css)=>{const b=document.createElement('button');b.className=cls;b.innerHTML=txt;b.dataset.id=id;b.style.cssText=css;b.setAttribute('aria-label','a hidden heart');b.onclick=e=>{e.stopPropagation();discover(id,b)};parent.appendChild(b);return b};
+    const slides=id=>document.querySelector('#'+id+' .slides');
+    slides('sapa')&&mkBtn('hh','&#9829;','cloud',slides('sapa'),'top:9%;left:63%');
+    slides('ninh')&&mkBtn('hh water','&#9829;','water',slides('ninh'),'bottom:13%;left:34%');
+    slides('danang')&&mkBtn('hh star','&#10022;','star',slides('danang'),'top:8%;left:72%');
+    const polas=document.querySelector('.polas'); polas&&mkBtn('hh-note','&#9829;','note',polas,'');
+    const jb=document.querySelector('.jbody'); jb&&mkBtn('hh','&#9829;','jar',jb,'bottom:5%;left:64%;z-index:4;color:#ffd27a;text-shadow:0 0 10px rgba(255,210,120,.95);font-size:17px');
+    const lv=$('love'); lv&&mkBtn('hh','&#9829;','stamp',lv,'color:#b3202f;text-shadow:none;opacity:.35;font-size:20px');
+    // castle on the map (svg)
+    const svg=$('mapsvg'); if(svg){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate(615 912)');g.style.cursor='pointer';g.dataset.id='castle';
+      g.innerHTML='<circle r="26" fill="transparent"/><rect x="-5" y="-6" width="10" height="13" rx="5" fill="#ffd27a" opacity=".85"><animate attributeName="opacity" values=".25;.95;.25" dur="3s" repeatCount="indefinite"/></rect>';
+      g.addEventListener('click',e=>{e.stopPropagation();discover('castle',g)}); svg.appendChild(g)}
+    // ---- progress / panel
+    const mark=()=>document.querySelectorAll('[data-id]').forEach(el=>{if(HEARTS.some(h=>h.id===el.dataset.id))el.classList.toggle('found',found.includes(el.dataset.id))});
+    function update(){
+      pill.innerHTML=`<span>&#9825;</span> <b>${found.length}</b>/7`; mark();
+      const fin=$('final'); if(found.length>=7){fin.classList.add('on'); const nav=$('nav'); if(!nav.querySelector('[href="#final"]')){const a=document.createElement('a');a.href='#final';a.textContent='Secret';nav.appendChild(a)}}
+    }
+    function renderHunt(){
+      const rows=HEARTS.map((h,i)=>found.includes(h.id)?`<div class="hrow on" data-id="${h.id}"><span class="n">${i+1}</span><span>${h.t}</span></div>`:`<div class="hrow"><span class="n">${i+1}</span><span><i>${h.hint}</i></span></div>`).join('');
+      hunt.innerHTML=`<div class="hpanel"><button class="x" aria-label="close">&times;</button><h3>Find the 7 pieces of my heart</h3>
+        <div class="hearts7">${HEARTS.map(h=>`<i class="${found.includes(h.id)?'on':''}">&#9829;</i>`).join('')}</div>
+        <div class="hcount">${found.length} of 7 secret memories discovered</div>${rows}
+        <div class="hlock">One last surprise<small>Discover all seven hidden hearts to unlock your secret letter.</small>${found.length>=7?'<button class="hgo" id="hgo">open my secret letter</button>':''}</div></div>`;
+      hunt.querySelector('.x').onclick=()=>hunt.classList.remove('show');
+      hunt.querySelectorAll('.hrow.on').forEach(r=>r.onclick=()=>{hunt.classList.remove('show');showSecret(r.dataset.id,false)});
+      const go=$('hgo'); if(go)go.onclick=()=>{hunt.classList.remove('show');$('final').scrollIntoView({behavior:'smooth'})};
+    }
+    pill.onclick=()=>{renderHunt();hunt.classList.add('show')};
+    hunt.addEventListener('click',e=>{if(e.target===hunt)hunt.classList.remove('show')});
+    // ---- reveal
+    function burst(el){
+      const r=(el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0}), cx=r.left+r.width/2, cy=r.top+r.height/2;
+      for(let i=0;i<14;i++){const h=document.createElement('div');h.className='bursth';h.textContent='♥';h.style.left=cx+'px';h.style.top=cy+'px';h.style.fontSize=(10+Math.random()*16)+'px';document.body.appendChild(h);
+        const a=Math.random()*6.28,d=40+Math.random()*90;h.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-40}px) scale(1.2)`,opacity:0}],{duration:900+Math.random()*600,easing:'ease-out'}).onfinish=()=>h.remove()}
+    }
+    function showSecret(id,isNew){
+      const h=HEARTS.find(x=>x.id===id), n=HEARTS.indexOf(h)+1;
+      sec.innerHTML=`<div class="spaper"><div class="k">${isNew?'you found one':'secret memory'} &middot; ${n} of 7</div><h3>${h.t}</h3>${h.img?`<div class="ph1"><img src="img/${h.img}.jpg" alt=""></div>`:''}<p>${h.m}</p><button class="cl">${isNew&&found.length>=7?'one more thing...':'keep it in my heart'}</button></div>`;
+      sec.classList.add('show');
+      const close=()=>{sec.classList.remove('show'); if(isNew&&found.length>=7){celebrate()}};
+      sec.querySelector('.cl').onclick=close; sec.onclick=e=>{if(e.target===sec)close()};
+    }
+    function celebrate(){
+      const f=document.createElement('div');f.className='flashg';document.body.appendChild(f);setTimeout(()=>f.remove(),2300);
+      for(let i=0;i<46;i++){const h=document.createElement('div');h.className='rainh';h.textContent=Math.random()<.5?'♥':'✦';
+        h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*22)+'px';h.style.color=['#ff7aa8','#ffd27a','#fff3d6','#ff9fbd'][i%4];document.body.appendChild(h);
+        h.animate([{transform:'translateY(0) rotate(0)',opacity:0},{opacity:1,offset:.1},{transform:`translateY(${innerHeight+60}px) rotate(${Math.random()*360}deg)`,opacity:.9}],{duration:3000+Math.random()*2200,delay:Math.random()*1400,easing:'ease-in'}).onfinish=()=>h.remove()}
+      setTimeout(()=>{$('final').scrollIntoView({behavior:'smooth'})},2600);
+    }
+    function discover(id,el){
+      const isNew=!found.includes(id);
+      if(isNew){found.push(id);try{localStorage.setItem(LS,JSON.stringify(found))}catch(e){}; update(); burst(el); pill.classList.remove('pulse');void pill.offsetWidth;pill.classList.add('pulse')}
+      showSecret(id,isNew);
+    }
+    update();
   })();
 </script>
 </body>
